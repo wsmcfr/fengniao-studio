@@ -1,0 +1,1790 @@
+/* style.css */
+
+/* 1. CSS 变量定义 */
+:root {
+    --bg-color: #f8f9fa;
+    --text-color: #212529;
+    --primary-blue: #0d6efd;
+    --accent-blue: #007bff;
+    --border-color: #dee2e6;
+    --font-heading: 'Montserrat', sans-serif;
+    --font-body: 'Open Sans', sans-serif;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+    /* 新增：背景渐变颜色 */
+    --gradient-start: rgba(13, 110, 253, 0.15);
+    --gradient-mid: rgba(0, 123, 255, 0.1);
+    --gradient-end: rgba(108, 117, 125, 0.08);
+
+    /* 新增：深色模式变量 */
+    --bg-overlay: rgba(0, 0, 0, 0.3);
+}
+
+/* 深色模式变量 */
+body.dark-mode {
+    --bg-color: #1a1a1a;
+    --text-color: #e0e0e0;
+    --primary-blue: #4da3ff;
+    --accent-blue: #66b3ff;
+    --border-color: #404040;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    --bg-overlay: rgba(0, 0, 0, 0.6);
+    --gradient-start: rgba(13, 110, 253, 0.25);
+    --gradient-mid: rgba(0, 123, 255, 0.15);
+    --gradient-end: rgba(108, 117, 125, 0.12);
+}
+
+/* 2. 全局重置和基础样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text-color);
+    /* 梦幻多彩渐变背景 - 白天模式 */
+    background:
+        /* 顶层光晕 */
+        radial-gradient(ellipse at 10% 20%, rgba(255, 182, 193, 0.3) 0%, transparent 50%),
+        radial-gradient(ellipse at 90% 80%, rgba(173, 216, 230, 0.3) 0%, transparent 50%),
+        /* 主渐变 */
+        linear-gradient(135deg,
+            #e3f2fd 0%,      /* 浅蓝 */
+            #f3e5f5 15%,     /* 淡紫 */
+            #fce4ec 30%,     /* 粉红 */
+            #fff3e0 45%,     /* 浅橙 */
+            #e0f2f1 60%,     /* 青绿 */
+            #e1bee7 75%,     /* 淡紫 */
+            #b2ebf2 90%,     /* 天蓝 */
+            #c5cae9 100%);   /* 靛蓝 */
+    background-attachment: fixed;
+    background-size: 400% 400%;
+    animation: backgroundShift 25s ease infinite;
+    line-height: 1.6;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    transition: background 0.8s ease, color 0.3s ease;
+}
+
+/* 白天模式背景动画 */
+@keyframes backgroundShift {
+    0% { background-position: 0% 50%; }
+    25% { background-position: 100% 75%; }
+    50% { background-position: 100% 50%; }
+    75% { background-position: 0% 25%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 夜间模式 - 神秘多彩渐变 */
+body.dark-mode {
+    background:
+        /* 顶层光晕 */
+        radial-gradient(ellipse at 15% 25%, rgba(156, 39, 176, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse at 85% 75%, rgba(63, 81, 181, 0.4) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(0, 150, 136, 0.3) 0%, transparent 60%),
+        /* 主渐变 */
+        linear-gradient(135deg,
+            #0a0e27 0%,      /* 深夜蓝 */
+            #1a0033 15%,     /* 深紫 */
+            #001a33 30%,     /* 深蓝 */
+            #002233 45%,     /* 深青 */
+            #1a237e 60%,     /* 靛蓝 */
+            #4a148c 75%,     /* 深紫罗兰 */
+            #004d40 90%,     /* 深青绿 */
+            #0d47a1 100%);   /* 皇家蓝 */
+    background-attachment: fixed;
+    background-size: 400% 400%;
+    animation: backgroundShiftDark 25s ease infinite;
+}
+
+/* 夜间模式背景动画 */
+@keyframes backgroundShiftDark {
+    0% { background-position: 0% 50%; }
+    25% { background-position: 100% 75%; }
+    50% { background-position: 100% 50%; }
+    75% { background-position: 0% 25%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 新增：背景装饰层 - 网格和几何图形 */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        /* 网格线 */
+        repeating-linear-gradient(0deg, transparent, transparent 49px, rgba(255, 255, 255, 0.03) 49px, rgba(255, 255, 255, 0.03) 50px),
+        repeating-linear-gradient(90deg, transparent, transparent 49px, rgba(255, 255, 255, 0.03) 49px, rgba(255, 255, 255, 0.03) 50px);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.6;
+}
+
+body.dark-mode::before {
+    background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 49px, rgba(255, 255, 255, 0.08) 49px, rgba(255, 255, 255, 0.08) 50px),
+        repeating-linear-gradient(90deg, transparent, transparent 49px, rgba(255, 255, 255, 0.08) 49px, rgba(255, 255, 255, 0.08) 50px);
+    opacity: 0.4;
+}
+
+/* 新增：几何图形装饰层 - 多彩版本 */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        /* 彩色圆形光晕 */
+        radial-gradient(circle at 20% 30%, rgba(156, 39, 176, 0.12) 0%, transparent 35%),
+        radial-gradient(circle at 80% 70%, rgba(3, 169, 244, 0.12) 0%, transparent 35%),
+        radial-gradient(circle at 50% 50%, rgba(255, 152, 0, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 10% 80%, rgba(0, 150, 136, 0.1) 0%, transparent 30%),
+        radial-gradient(circle at 90% 20%, rgba(233, 30, 99, 0.1) 0%, transparent 30%);
+    pointer-events: none;
+    z-index: 0;
+    animation: geometryFloat 30s ease-in-out infinite;
+}
+
+body.dark-mode::after {
+    background-image:
+        radial-gradient(circle at 20% 30%, rgba(186, 104, 200, 0.2) 0%, transparent 35%),
+        radial-gradient(circle at 80% 70%, rgba(79, 195, 247, 0.2) 0%, transparent 35%),
+        radial-gradient(circle at 50% 50%, rgba(255, 183, 77, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 10% 80%, rgba(77, 182, 172, 0.18) 0%, transparent 30%),
+        radial-gradient(circle at 90% 20%, rgba(240, 98, 146, 0.18) 0%, transparent 30%);
+}
+
+@keyframes geometryFloat {
+    0%, 100% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+        opacity: 1;
+    }
+    25% {
+        transform: translate(30px, -30px) scale(1.08) rotate(5deg);
+        opacity: 0.85;
+    }
+    50% {
+        transform: translate(0, -40px) scale(1.05) rotate(0deg);
+        opacity: 1;
+    }
+    75% {
+        transform: translate(-30px, -20px) scale(0.95) rotate(-5deg);
+        opacity: 0.85;
+    }
+}
+
+/* 新增：粒子容器 */
+#particles-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+#particles-container canvas {
+    display: block;
+}
+
+/* 新增：鼠标光效容器 */
+#cursor-glow {
+    position: fixed;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(33, 150, 243, 0.5), transparent);
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s, opacity 0.3s;
+    opacity: 0;
+    filter: blur(15px);
+}
+
+body.dark-mode #cursor-glow {
+    background: radial-gradient(circle, rgba(100, 181, 246, 0.8), transparent);
+    filter: blur(20px);
+}
+
+#cursor-glow.active {
+    opacity: 1;
+    width: 50px;
+    height: 50px;
+}
+
+/* 3. 全屏启动页样式 */
+#landing-page {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    /* 删除背景图片，使用渐变背景 */
+    background: linear-gradient(135deg,
+        rgba(13, 110, 253, 0.9) 0%,
+        rgba(25, 118, 210, 0.9) 50%,
+        rgba(66, 165, 245, 0.9) 100%);
+    background-size: cover;
+    background-position: center;
+    cursor: pointer;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 2000;
+    opacity: 1;
+    transition: opacity 1s ease-out, visibility 1s;
+    visibility: visible;
+}
+
+#landing-page.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.landing-content h1 {
+    font-size: 6rem;
+    font-weight: 700;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+    animation: fadeIn 2s ease-in-out;
+}
+
+.enter-prompt {
+    font-size: 1.2rem;
+    margin-top: 1.5rem;
+    opacity: 0.9;
+    letter-spacing: 2px;
+    animation: fadeIn 2s ease-in-out 0.5s;
+    animation-fill-mode: backwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 4. 主内容区包裹层 */
+#main-content-wrapper {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: transparent;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 5. 头部与导航栏样式 */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background-color: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    flex-shrink: 0;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+body.dark-mode header {
+    background-color: rgba(26, 26, 26, 0.9);
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+    z-index: 1001;
+}
+
+/* 新增：导航右侧工具栏 */
+.nav-tools {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* 新增：深色模式切换按钮 */
+.theme-toggle {
+    background: none;
+    border: 2px solid var(--primary-blue);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    z-index: 1001;
+}
+
+.theme-toggle:hover {
+    transform: rotate(180deg) scale(1.1);
+    box-shadow: 0 0 15px var(--primary-blue);
+}
+
+.theme-toggle .icon {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    position: absolute;
+}
+
+.theme-toggle .sun-icon {
+    opacity: 1;
+}
+
+.theme-toggle .moon-icon {
+    opacity: 0;
+}
+
+body.dark-mode .theme-toggle .sun-icon {
+    opacity: 0;
+}
+
+body.dark-mode .theme-toggle .moon-icon {
+    opacity: 1;
+}
+
+/* 新增：汉堡菜单按钮（默认隐藏） */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    height: 25px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1001;
+}
+
+.menu-toggle span {
+    width: 100%;
+    height: 3px;
+    background-color: var(--text-color);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.menu-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translateY(10px);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translateY(-10px);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li {
+    margin-left: 3rem;
+}
+
+nav ul li a {
+    color: var(--text-color);
+    font-weight: 700;
+    font-size: 1rem;
+    padding-bottom: 0.5rem;
+    position: relative;
+    transition: color 0.3s ease;
+    text-decoration: none;
+}
+
+nav ul li a:hover {
+    color: var(--primary-blue);
+}
+
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-blue);
+    transition: width 0.3s ease;
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+nav ul li a.active {
+    color: var(--primary-blue);
+    font-weight: 700;
+}
+
+nav ul li a.active::after {
+    width: 100%;
+}
+
+/* 6. 内容区域通用样式 */
+.content-section {
+    padding: 4rem 3rem;
+    max-width: 1400px;
+    width: 95%;
+    margin: 2rem auto;
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    flex-grow: 1;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+body.dark-mode .content-section {
+    background-color: rgba(26, 26, 26, 0.95);
+}
+
+.content-section h2 {
+    text-align: center;
+    font-size: 2.8rem;
+    margin-bottom: 3rem;
+    color: var(--primary-blue);
+    transition: color 0.3s ease;
+}
+
+/* 7. 关于我们 */
+#about-us {
+    /* 删除背景图片，使用透明背景显示body的渐变 */
+    background: transparent;
+    color: white;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.9);
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    max-width: 100%;
+    margin: 0;
+    width: 100%;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 5rem 3rem;
+    flex-grow: 1;
+}
+
+#about-us h2 {
+    color: white;
+    font-size: 4rem;
+    margin-bottom: 2rem;
+}
+
+#about-us p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #f8f9fa;
+    margin: 1.5rem 0;
+    text-align: center;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 1rem;
+}
+
+#about-us h3 {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    color: #ffffff;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.8);
+    margin: 3rem 0 2rem;
+    text-align: center;
+    border-left: none;
+    border-bottom: 3px solid var(--primary-blue);
+    padding: 0 0 0.5rem 0;
+    display: inline-block;
+}
+
+#about-us h4 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: #f0f8ff;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+    margin: 2.5rem 0 1.5rem;
+    text-align: center;
+    padding: 0;
+}
+
+#about-us p strong,
+#about-us p span[style*="font-weight: 700"] {
+    color: #ffffff;
+    font-weight: 700;
+    background-color: rgba(13, 110, 253, 0.3);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+}
+
+/* 8. 图片轮播样式 */
+.carousel-container {
+    position: relative;
+    max-width: 1200px;
+    width: 100%;
+    margin: 3rem auto;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.carousel-slides {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.carousel-slide {
+    min-width: 100%;
+    box-sizing: border-box;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background-color: #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel-slide img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    background-color: #ffffff;
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    border: none;
+    padding: 0.8rem 1.2rem;
+    cursor: pointer;
+    z-index: 10;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+}
+
+.carousel-btn:hover {
+    background-color: rgba(0, 0, 0, 0.9);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.prev-btn { left: 20px; }
+.next-btn { right: 20px; }
+
+.carousel-dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+}
+
+.dot {
+    height: 14px;
+    width: 14px;
+    background-color: rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    display: inline-block;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dot.active {
+    background-color: var(--primary-blue);
+    transform: scale(1.2);
+}
+
+.dot:hover {
+    background-color: rgba(255, 255, 255, 0.8);
+}
+
+/* 9. 页脚样式 */
+footer {
+    background-color: #343a40;
+    color: #ffffff;
+    text-align: center;
+    padding: 2.5rem 5%;
+    flex-shrink: 0;
+    margin-top: auto;
+    width: 100%;
+    position: relative;
+    z-index: 10;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-content p {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+/* 10. 通用列表页样式 */
+.page-header {
+    text-align: center;
+    padding: 3rem 2rem;
+    background-color: transparent;
+    border-radius: 8px;
+    margin-bottom: 3rem;
+    width: 100%;
+}
+
+.page-header h2 {
+    font-size: 2.8rem;
+    color: var(--primary-blue);
+    margin-bottom: 1rem;
+}
+
+.page-header p {
+    font-size: 1.3rem;
+    color: #6c757d;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.item-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    width: 100%;
+    max-width: 1000px;
+}
+
+.content-item, .publication-item {
+    background: #fff;
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.content-item:hover, .publication-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.content-item h3, .publication-item h3 {
+    color: var(--primary-blue);
+    margin-bottom: 1rem;
+    font-size: 1.6rem;
+}
+
+.content-item p, .publication-item p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--text-color);
+}
+
+.publication-item .meta {
+    font-size: 1rem;
+    color: #6c757d;
+    margin-bottom: 1.5rem;
+}
+
+/* 11. 团队成员页面样式 */
+.advisors-container {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding: 2rem;
+    border-bottom: 2px solid #eee;
+    width: 100%;
+}
+
+.advisors-container h3 {
+    font-size: 2.2rem;
+    color: var(--primary-blue);
+    margin-bottom: 2rem;
+}
+
+.advisor-card {
+    display: inline-block;
+    margin: 0 1.5rem;
+    padding: 1.5rem;
+    min-width: 220px;
+}
+
+.team-members-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+    width: 100%;
+    max-width: 1200px;
+    justify-items: center;
+}
+
+.team-member-card {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    width: 100%;
+    max-width: 400px;
+}
+
+.team-member-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.team-member-card h3 {
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+    font-size: 1.4rem;
+}
+
+.team-member-card .title {
+    color: var(--primary-blue);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.team-member-card p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #555;
+}
+
+/* 12. 联系我们页面样式 */
+.contact-details {
+    text-align: center;
+    margin-bottom: 3rem;
+    line-height: 2;
+    width: 100%;
+}
+
+.contact-details p {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    color: var(--text-color);
+}
+
+.navigation-button-container {
+    text-align: center;
+    margin-top: 3rem;
+    width: 100%;
+}
+
+.cta-button {
+    display: inline-block;
+    background-color: var(--primary-blue);
+    color: #ffffff;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(13, 110, 253, 0.3);
+}
+
+.cta-button:hover {
+    background-color: var(--accent-blue);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(13, 110, 253, 0.4);
+    color: #ffffff;
+}
+
+/* 13. 新闻页面样式 */
+.news-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    width: 100%;
+    max-width: 1000px;
+}
+
+.news-article {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding: 2.5rem;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+/* 新增：深色模式下的新闻文章样式 */
+body.dark-mode .news-article {
+    background: #2a2a2a;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode .news-article h3 {
+    color: var(--primary-blue);
+}
+
+.news-article:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+body.dark-mode .news-article:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+}
+
+.news-article h3 {
+    color: var(--primary-blue);
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    line-height: 1.4;
+}
+
+.news-images {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin: 2rem 0;
+}
+
+.award-certificate {
+    max-width: 400px;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.award-certificate:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+/* 14. 优化的图片模态框样式 */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    animation: fadeInModal 0.3s ease;
+}
+
+.modal-content {
+    margin: auto;
+    display: block;
+    max-width: 90%;
+    max-height: 85%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    object-fit: contain;
+    animation: zoomIn 0.3s ease;
+}
+
+.close-modal {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: #fff;
+    font-size: 40px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    z-index: 10000;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close-modal:hover,
+.close-modal:focus {
+    color: #ff6b6b;
+    text-decoration: none;
+    transform: scale(1.1);
+    background: rgba(255, 107, 107, 0.2);
+}
+
+#caption {
+    margin: auto;
+    display: block;
+    width: 80%;
+    max-width: 700px;
+    text-align: center;
+    color: #ccc;
+    padding: 20px 0;
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 8px;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+@keyframes fadeInModal {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes zoomIn {
+    from { 
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+    to { 
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+/* 15. 研究方向页面样式 */
+.research-areas {
+    display: grid;
+    gap: 2.5rem;
+    margin: 2rem 0;
+    width: 100%;
+}
+
+.research-area {
+    background: white;
+    border-radius: 12px;
+    padding: 2.5rem;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+}
+
+.research-area:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.research-area h3 {
+    color: var(--primary-blue);
+    font-size: 1.7rem;
+    margin-bottom: 1.5rem;
+}
+
+.research-area p {
+    line-height: 1.8;
+    color: var(--text-color);
+    font-size: 1.1rem;
+}
+
+/* 16. 联系页面专用样式 */
+.contact-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-page #main-content-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.contact-page main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+.contact-page .content-section {
+    text-align: center;
+    max-width: 800px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 3rem;
+}
+
+.contact-page .contact-details {
+    text-align: center;
+    margin: 2rem 0;
+}
+
+.contact-page .contact-details p {
+    font-size: 1.4rem;
+    margin: 1.5rem 0;
+    color: var(--text-color);
+}
+
+.contact-page .contact-details strong {
+    color: var(--primary-blue);
+}
+
+.contact-page footer {
+    margin-top: auto;
+    flex-shrink: 0;
+}
+
+.contact-page .navigation-button-container {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+/* 17. 联系页面新版本样式 */
+.contact-info-only {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin: 3rem 0;
+    max-width: 800px;
+    width: 100%;
+}
+
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 2rem;
+    background: #f8f9fa;
+    border-radius: 12px;
+    border-left: 4px solid var(--primary-blue);
+    transition: all 0.3s ease;
+}
+
+.contact-item:hover {
+    background: #e9ecef;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.contact-icon {
+    font-size: 2rem;
+    min-width: 50px;
+    text-align: center;
+}
+
+.contact-text h3 {
+    color: var(--primary-blue);
+    margin: 0 0 0.5rem 0;
+    font-size: 1.2rem;
+}
+
+.contact-text p {
+    margin: 0;
+    color: var(--text-color);
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+.simple-contact-actions {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+}
+
+.action-btn {
+    padding: 1rem 2.5rem;
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 180px;
+}
+
+.action-btn.primary {
+    background: var(--primary-blue);
+    color: white;
+}
+
+.action-btn.primary:hover {
+    background: var(--accent-blue);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(13, 110, 253, 0.3);
+}
+
+.action-btn.secondary {
+    background: #28a745;
+    color: white;
+}
+
+.action-btn.secondary:hover {
+    background: #218838;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(40, 167, 69, 0.3);
+}
+
+/* 18. 响应式设计 - 统一整理 */
+@media (max-width: 768px) {
+    /* 整体布局 */
+    body {
+        font-size: 14px;
+    }
+
+    /* 新增：移动端显示汉堡菜单 */
+    .menu-toggle {
+        display: flex;
+    }
+
+    /* 头部导航优化 */
+    header {
+        padding: 1rem 5%;
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    header .logo {
+        font-size: 1.3rem;
+    }
+
+    /* 新增：移动端导航菜单样式 */
+    nav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        height: 100vh;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(10px);
+        padding: 80px 2rem 2rem;
+        transition: right 0.3s ease;
+        z-index: 999;
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+    }
+
+    body.dark-mode nav {
+        background: rgba(26, 26, 26, 0.98);
+    }
+
+    nav.active {
+        right: 0;
+    }
+
+    nav ul {
+        flex-direction: column;
+        gap: 0;
+        padding: 0;
+        align-items: stretch;
+    }
+
+    nav ul li {
+        width: 100%;
+        margin: 0;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    nav ul li a {
+        display: block;
+        padding: 1.2rem 1rem;
+        font-size: 1.1rem;
+        text-align: left;
+        background: transparent;
+        border-radius: 0;
+        white-space: normal;
+    }
+
+    nav ul li a::after {
+        display: none;
+    }
+
+    /* 新增：深色模式按钮在移动端调整 */
+    .theme-toggle {
+        width: 45px;
+        height: 45px;
+        font-size: 1.1rem;
+    }
+
+    /* 主内容区域 */
+    main {
+        padding: 1rem;
+    }
+
+    .content-section {
+        padding: 2.5rem 2%;
+        margin: 1rem auto;
+        width: 96%;
+    }
+
+    .content-section h2,
+    #about-us h2 {
+        font-size: 2.2rem;
+    }
+
+    #about-us {
+        padding: 3rem 1.5rem;
+        min-height: 80vh;
+    }
+
+    #about-us p {
+        font-size: 1.1rem;
+        padding: 0 0.5rem;
+    }
+
+    #about-us h3 {
+        font-size: 1.7rem;
+    }
+
+    #about-us h4 {
+        font-size: 1.3rem;
+    }
+
+    .landing-content h1 {
+        font-size: 3.5rem;
+    }
+
+    .page-header h2 {
+        font-size: 1.8rem;
+    }
+    
+    .page-header p {
+        font-size: 1rem;
+    }
+    
+    /* 联系信息卡片 */
+    .contact-info-only {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        margin: 2rem 0;
+    }
+    
+    .contact-item {
+        padding: 1.5rem 1rem;
+    }
+    
+    .contact-icon {
+        font-size: 1.8rem;
+        min-width: 45px;
+    }
+    
+    .contact-text h3 {
+        font-size: 1.1rem;
+    }
+    
+    .contact-text p {
+        font-size: 0.95rem;
+    }
+    
+    /* 按钮优化 */
+    .action-btn {
+        padding: 1rem 1.5rem;
+        font-size: 1rem;
+        width: 100%;
+        max-width: none;
+    }
+    
+    .simple-contact-actions {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    /* 底部 */
+    footer {
+        padding: 1.5rem 1rem;
+        text-align: center;
+    }
+
+    /* 其他组件 */
+    .modal-content {
+        width: 95%;
+        max-width: 95%;
+        max-height: 80%;
+    }
+    
+    .close-modal {
+        top: 10px;
+        right: 15px;
+        font-size: 30px;
+        width: 40px;
+        height: 40px;
+    }
+    
+    #caption {
+        width: 90%;
+        font-size: 14px;
+        bottom: 10px;
+        padding: 15px 10px;
+    }
+
+    .team-members-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .advisor-card {
+        display: block;
+        margin: 1rem auto;
+    }
+
+    .carousel-container {
+        max-width: 100%;
+        margin: 2rem auto;
+    }
+
+    .carousel-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+
+    .award-certificate {
+        max-width: 320px;
+    }
+
+    .contact-page main {
+        padding: 1rem;
+    }
+    
+    .contact-page .content-section {
+        padding: 2rem;
+    }
+
+    .contact-page .contact-details p {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .landing-content h1 {
+        font-size: 2.5rem;
+    }
+    
+    .content-section {
+        padding: 2rem 1%;
+        width: 98%;
+    }
+    
+    header {
+        padding: 0.5rem;
+    }
+    
+    nav ul {
+        gap: 0.3rem; /* 进一步减小非常小屏幕的间距 */
+    }
+    nav ul li {
+        margin: 0.1rem; /* 进一步减小非常小屏幕的外部间距 */
+    }
+    nav ul li a {
+        padding: 0.5rem 0.8rem; /* 进一步减小非常小屏幕的内边距 */
+        font-size: 0.8rem; /* 进一步减小字体大小 */
+    }
+    
+    footer {
+        padding: 1.5rem 2%;
+    }
+
+    .carousel-container {
+        margin: 1.5rem auto;
+    }
+
+    .award-certificate {
+        max-width: 280px;
+    }
+
+    .team-member-card {
+        padding: 1.5rem;
+    }
+
+    .contact-details p {
+        font-size: 1.2rem;
+    }
+    
+    .page-header h2 {
+        font-size: 1.5rem;
+    }
+    
+    .contact-item {
+        padding: 1rem;
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .contact-icon {
+        font-size: 2.5rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .action-btn {
+        padding: 1.2rem;
+        font-size: 1.1rem;
+    }
+    
+    /* 超小屏幕图片模态框优化 */
+    .modal-content {
+        max-width: 98%;
+        max-height: 75%;
+    }
+    
+    .close-modal {
+        font-size: 25px;
+        width: 35px;
+        height: 35px;
+    }
+    
+    #caption {
+        font-size: 12px;
+        padding: 10px;
+    }
+}
+}
+
+/* 19. 新增：页面加载动画 */
+#page-loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #0d6efd 0%, #0dcaf0 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+#page-loader.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader-content {
+    text-align: center;
+    color: white;
+}
+
+.loader-spinner {
+    width: 60px;
+    height: 60px;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-top: 4px solid white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 1.5rem;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loader-text {
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-family: var(--font-heading);
+    margin-bottom: 0.5rem;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.loader-subtext {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+/* 20. 新增：返回顶部按钮增强 */
+.scroll-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: var(--primary-blue);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 998;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+}
+
+.scroll-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.scroll-to-top:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(13, 110, 253, 0.5);
+}
+
+/* 21. 新增：深色模式其他元素适配 */
+body.dark-mode .contact-item {
+    background: #2a2a2a;
+    border-left-color: var(--primary-blue);
+}
+
+body.dark-mode .contact-item:hover {
+    background: #333;
+}
+
+body.dark-mode .team-member-card {
+    background: #2a2a2a;
+}
+
+body.dark-mode .team-member-card:hover {
+    background: #333;
+}
+
+body.dark-mode footer {
+    background-color: rgba(26, 26, 26, 0.9);
+    border-top-color: var(--border-color);
+}
+
+body.dark-mode #about-us p strong,
+body.dark-mode #about-us p span[style*="font-weight: 700"] {
+    background-color: rgba(77, 163, 255, 0.3);
+}
+
+/* 22. 新增：移动端菜单遮罩层 */
+.mobile-menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 998;
+}
+
+.mobile-menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* 23. 新增：内容卡片hover增强 */
+.content-section:not(#about-us):hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* 24. 新增：平滑滚动条样式 */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-blue);
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-blue);
+}
+
+body.dark-mode ::-webkit-scrollbar-track {
+    background: #1a1a1a;
+}
+
+/* 25. 新增：粒子系统性能优化 */
+@media (prefers-reduced-motion: reduce) {
+    #particles-container,
+    #cursor-glow,
+    .gradientShift {
+        display: none !important;
+        animation: none !important;
+    }
+}
+
+/* 26. 新增：确保所有元素正确层级 */
+#main-content-wrapper,
+#main-content-wrapper > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* 新增：浮动光点装饰 */
+.floating-lights {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.light {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(40px);
+    animation: float 20s infinite ease-in-out;
+    opacity: 0.3;
+}
+
+.light:nth-child(1) {
+    width: 300px;
+    height: 300px;
+    /* 紫色光点 */
+    background: radial-gradient(circle, rgba(156, 39, 176, 0.5), rgba(186, 104, 200, 0.3), transparent);
+    top: 10%;
+    left: 10%;
+    animation-delay: 0s;
+    animation-duration: 25s;
+}
+
+.light:nth-child(2) {
+    width: 400px;
+    height: 400px;
+    /* 蓝绿色光点 */
+    background: radial-gradient(circle, rgba(0, 150, 136, 0.4), rgba(77, 182, 172, 0.3), transparent);
+    top: 60%;
+    left: 70%;
+    animation-delay: 5s;
+    animation-duration: 30s;
+}
+
+.light:nth-child(3) {
+    width: 250px;
+    height: 250px;
+    /* 橙色光点 */
+    background: radial-gradient(circle, rgba(255, 152, 0, 0.5), rgba(255, 183, 77, 0.3), transparent);
+    top: 40%;
+    left: 40%;
+    animation-delay: 10s;
+    animation-duration: 20s;
+}
+
+.light:nth-child(4) {
+    width: 350px;
+    height: 350px;
+    /* 粉色光点 */
+    background: radial-gradient(circle, rgba(233, 30, 99, 0.4), rgba(240, 98, 146, 0.3), transparent);
+    top: 80%;
+    left: 20%;
+    animation-delay: 15s;
+    animation-duration: 28s;
+}
+
+body.dark-mode .light:nth-child(1) {
+    /* 深紫色增强 */
+    background: radial-gradient(circle, rgba(186, 104, 200, 0.6), rgba(206, 147, 216, 0.4), transparent);
+}
+
+body.dark-mode .light:nth-child(2) {
+    /* 青色增强 */
+    background: radial-gradient(circle, rgba(77, 182, 172, 0.5), rgba(128, 203, 196, 0.3), transparent);
+}
+
+body.dark-mode .light:nth-child(3) {
+    /* 金橙色增强 */
+    background: radial-gradient(circle, rgba(255, 183, 77, 0.6), rgba(255, 213, 128, 0.4), transparent);
+}
+
+body.dark-mode .light:nth-child(4) {
+    /* 玫瑰粉增强 */
+    background: radial-gradient(circle, rgba(240, 98, 146, 0.5), rgba(244, 143, 177, 0.3), transparent);
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+    }
+    25% {
+        transform: translate(50px, -30px) scale(1.1);
+    }
+    50% {
+        transform: translate(-30px, 50px) scale(0.9);
+    }
+    75% {
+        transform: translate(40px, 20px) scale(1.05);
+    }
+}
+
+/* 移动端优化 - 减少装饰效果 */
+@media (max-width: 768px) {
+    .light {
+        opacity: 0.2;
+    }
+    
+    body::before {
+        opacity: 0.3;
+    }
+}

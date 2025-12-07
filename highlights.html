@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>实验室风采 - 蜂鸟创新工作室</title>
+    <link rel="icon" href="img/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 新增：页面加载动画 -->
+    <div id="page-loader">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <div class="loader-text">蜂鸟创新工作室</div>
+            <div class="loader-subtext">加载中...</div>
+        </div>
+    </div>
+
+    <!-- 新增：浮动光点装饰 -->
+    <div class="floating-lights">
+        <div class="light"></div>
+        <div class="light"></div>
+        <div class="light"></div>
+        <div class="light"></div>
+    </div>
+
+    <!-- 新增：粒子背景容器 -->
+    <div id="particles-container"></div>
+
+    <!-- 新增：鼠标光效 -->
+    <div id="cursor-glow"></div>
+
+    <!-- 新增：移动端菜单遮罩 -->
+    <div class="mobile-menu-overlay"></div>
+
+    <div id="main-content-wrapper">
+        <header>
+            <a href="index.html" class="logo">蜂鸟创新工作室</a>
+
+            <!-- 新增：导航工具栏 -->
+            <div class="nav-tools">
+                <!-- 新增：汉堡菜单按钮 -->
+                <button class="menu-toggle" aria-label="切换菜单">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <nav>
+                    <ul>
+                        <li><a href="index.html">关于我们</a></li>
+                        <li><a href="highlights.html">实验室风采</a></li>
+                        <li><a href="news.html">最新消息</a></li>
+                        <li><a href="research.html">研究方向</a></li>
+                        <li><a href="team.html">团队成员</a></li>
+                        <li><a href="contact.html">联系我们</a></li>
+                    </ul>
+                </nav>
+
+                <!-- 新增：深色模式切换按钮 -->
+                <button class="theme-toggle" aria-label="切换主题">
+                    <span class="icon sun-icon">☀️</span>
+                    <span class="icon moon-icon">🌙</span>
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <section id="carousel-section" class="content-section">
+                <h2>实验室风采</h2>
+                <div class="carousel-container">
+                    <div class="carousel-slides">
+                        <div class="carousel-slide"><img src="img/工具1.png" alt="实验工具"></div>
+                        <div class="carousel-slide"><img src="img/志愿活动1.png" alt="团队活动"></div>
+                        <div class="carousel-slide"><img src="img/志愿活动2.png" alt="团队活动"></div>
+                        <div class="carousel-slide"><img src="img/志愿活动3.png" alt="团队活动"></div>
+                        <div class="carousel-slide"><img src="img/作品1.png" alt="科研成果展示"></div>
+                        <div class="carousel-slide"><img src="img/作品2.png" alt="科研成果展示"></div>
+                        <div class="carousel-slide"><img src="img/作品3.png" alt="科研成果展示"></div>
+                        <div class="carousel-slide"><img src="img/作品4.png" alt="科研成果展示"></div>
+                    </div>
+                    <button class="carousel-btn prev-btn">&lt;</button>
+                    <button class="carousel-btn next-btn">&gt;</button>
+                    <div class="carousel-dots"></div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <p>&copy; 2025 蜂鸟创新工作室. 版权所有.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 新增：返回顶部按钮 -->
+    <button class="scroll-to-top" aria-label="返回顶部">↑</button>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
