@@ -3,6 +3,7 @@
 // === 页面加载完成后初始化 ===
 document.addEventListener('DOMContentLoaded', function() {
     // 初始化各个功能模块
+<<<<<<< HEAD
     initPageLoader();  // 新增：页面加载动画
     initParticles();   // 新增：粒子效果
     initCursorGlow();  // 新增：鼠标光效
@@ -10,6 +11,8 @@ document.addEventListener('DOMContentLoaded', function() {
     initMobileMenu();  // 新增：移动端菜单
     initScrollAnimations(); // 新增：滚动视差动画
     initScrollToTop(); // 新增：返回顶部按钮
+=======
+>>>>>>> 65923529e365437b8f7170692550de69dd8e29f6
     initLandingPage();
     initCarousel();
     initNavigation();
@@ -424,6 +427,7 @@ document.addEventListener('visibilitychange', function() {
         // 页面可见时恢复
     }
 });
+<<<<<<< HEAD
 
 // === 新增：页面加载动画 ===
 function initPageLoader() {
@@ -723,3 +727,5 @@ function initScrollToTop() {
         });
     });
 }
+=======
+>>>>>>> 65923529e365437b8f7170692550de69dd8e29f6
