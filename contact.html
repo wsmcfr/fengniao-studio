@@ -4,24 +4,96 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>联系我们 - 蜂鸟创新工作室</title>
+    <meta name="description" content="联系蜂鸟创新工作室，加入我们的学习社群，开启您的嵌入式技术学习之旅。">
+    <meta name="keywords" content="联系我们, 加入社团, QQ群, 邮箱联系, 工作室地址">
+    <meta name="author" content="蜂鸟创新工作室">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="联系我们 - 蜂鸟创新工作室">
+    <meta property="og:description" content="联系蜂鸟创新工作室，加入我们的学习社群，开启您的嵌入式技术学习之旅。">
+    <meta property="og:site_name" content="蜂鸟创新工作室">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="联系我们 - 蜂鸟创新工作室">
+    <meta name="twitter:description" content="联系蜂鸟创新工作室，加入我们的学习社群，开启您的嵌入式技术学习之旅。">
+    
     <link rel="icon" href="img/favicon.ico" type="image/x-icon">
+
+    <!-- Schema.org 结构化数据 -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ContactPage",
+        "name": "联系我们 - 蜂鸟创新工作室",
+        "description": "联系蜂鸟创新工作室，加入我们的学习社群，开启您的嵌入式技术学习之旅。",
+        "url": "https://your-domain.com/contact.html",
+        "breadcrumb": {
+            "@type": "BreadcrumbList",
+            "itemListElement": [{
+                "@type": "ListItem",
+                "position": 1,
+                "name": "首页",
+                "item": "https://your-domain.com/index.html"
+            },{
+                "@type": "ListItem",
+                "position": 2,
+                "name": "联系我们",
+                "item": "https://your-domain.com/contact.html"
+            }]
+        },
+        "mainEntity": {
+            "@type": "Organization",
+            "name": "蜂鸟创新工作室",
+            "email": "3540750653@qq.com",
+            "contactPoint": [
+                {
+                    "@type": "ContactPoint",
+                    "contactType": "customer service",
+                    "email": "3540750653@qq.com",
+                    "availableLanguage": ["zh-CN"],
+                    "areaServed": "CN"
+                }
+            ],
+            "address": {
+                "@type": "PostalAddress",
+                "addressCountry": "CN",
+                "addressLocality": "河南省",
+                "addressRegion": "新乡市",
+                "description": "大学校园内"
+            }
+        }
+    }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="contact-page">
-<<<<<<< HEAD
-    <!-- 新增：页面加载动画 -->
+    
     <div id="page-loader">
         <div class="loader-content">
             <div class="loader-spinner"></div>
             <div class="loader-text">蜂鸟创新工作室</div>
             <div class="loader-subtext">加载中...</div>
         </div>
+        <div class="skeleton-preview">
+            <div class="skeleton-header"></div>
+            <div class="skeleton-content">
+                <div class="skeleton-line"></div>
+                <div class="skeleton-line"></div>
+                <div class="skeleton-line"></div>
+                <div class="skeleton-line"></div>
+            </div>
+        </div>
     </div>
 
-    <!-- 新增：浮动光点装饰 -->
+    
     <div class="floating-lights">
         <div class="light"></div>
         <div class="light"></div>
@@ -29,22 +101,22 @@
         <div class="light"></div>
     </div>
 
-    <!-- 新增：粒子背景容器 -->
+    
     <div id="particles-container"></div>
 
-    <!-- 新增：鼠标光效 -->
+    
     <div id="cursor-glow"></div>
 
-    <!-- 新增：移动端菜单遮罩 -->
+    
     <div class="mobile-menu-overlay"></div>
 
     <div id="main-content-wrapper">
         <header>
             <a href="index.html" class="logo">蜂鸟创新工作室</a>
 
-            <!-- 新增：导航工具栏 -->
+            
             <div class="nav-tools">
-                <!-- 新增：汉堡菜单按钮 -->
+                
                 <button class="menu-toggle" aria-label="切换菜单">
                     <span></span>
                     <span></span>
@@ -58,31 +130,17 @@
                         <li><a href="news.html">最新消息</a></li>
                         <li><a href="research.html">研究方向</a></li>
                         <li><a href="team.html">团队成员</a></li>
+                        <li><a href="guestbook.html">留言反馈</a></li>
                         <li><a href="contact.html">联系我们</a></li>
                     </ul>
                 </nav>
 
-                <!-- 新增：深色模式切换按钮 -->
+                
                 <button class="theme-toggle" aria-label="切换主题">
-                    <span class="icon sun-icon">☀️</span>
-                    <span class="icon moon-icon">🌙</span>
+                    <i class="fas fa-sun icon sun-icon"></i>
+                    <i class="fas fa-moon icon moon-icon"></i>
                 </button>
             </div>
-=======
-    <div id="main-content-wrapper">
-        <header>
-            <a href="index.html" class="logo">蜂鸟创新工作室</a>
-            <nav>
-                <ul>
-                    <li><a href="index.html">关于我们</a></li>
-                    <li><a href="highlights.html">实验室风采</a></li>
-                    <li><a href="news.html">最新消息</a></li>
-                    <li><a href="research.html">研究方向</a></li>
-                    <li><a href="team.html">团队成员</a></li>
-                    <li><a href="contact.html">联系我们</a></li>
-                </ul>
-            </nav>
->>>>>>> 65923529e365437b8f7170692550de69dd8e29f6
         </header>
         
         <main>
@@ -94,31 +152,31 @@
                 
                 <div class="contact-info-only">
                     <div class="contact-item">
-                        <div class="contact-icon">📍</div>
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
                         <div class="contact-text">
                             <h3>地址</h3>
                             <p>河南省南阳市宛城区<br>南阳理工学院4教</p>
                         </div>
                     </div>
-                    
+
                     <div class="contact-item">
-                        <div class="contact-icon">📧</div>
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
                         <div class="contact-text">
                             <h3>邮箱</h3>
                             <p>3540750653@qq.com</p>
                         </div>
                     </div>
-                    
+
                     <div class="contact-item">
-                        <div class="contact-icon">💬</div>
+                        <div class="contact-icon"><i class="fab fa-qq"></i></div>
                         <div class="contact-text">
                             <h3>QQ</h3>
                             <p>3540750653</p>
                         </div>
                     </div>
-                    
+
                     <div class="contact-item">
-                        <div class="contact-icon">👥</div>
+                        <div class="contact-icon"><i class="fas fa-users"></i></div>
                         <div class="contact-text">
                             <h3>QQ群</h3>
                             <p>859475376</p>
@@ -126,14 +184,14 @@
                     </div>
 
                     <div class="contact-item">
-                        <div class="contact-icon">🌐</div>
+                        <div class="contact-icon"><i class="fas fa-globe"></i></div>
                         <div class="contact-text">
                             <h3>OJ 网址</h3>
                             <p><a href="https://frp-jar.com:53529" target="_blank" rel="noopener noreferrer">frp-jar.com:53529</a></p>
                         </div>
                     </div>
                     <div class="contact-item">
-                        <div class="contact-icon">🏫</div>
+                        <div class="contact-icon"><i class="fas fa-university"></i></div>
                         <div class="contact-text">
                             <h3>学校</h3>
                             <p>南阳理工学院</p>
@@ -162,16 +220,11 @@
         </footer>
     </div>
 
-<<<<<<< HEAD
-    <!-- 新增：返回顶部按钮 -->
-    <button class="scroll-to-top" aria-label="返回顶部">↑</button>
+    
+    <button class="scroll-to-top" aria-label="返回顶部"><i class="fas fa-arrow-up"></i></button>
 
     <script src="js/main.js"></script>
 </body>
-=======
-    <script src="js/main.js"></script>
-</body> 
->>>>>>> 65923529e365437b8f7170692550de69dd8e29f6
 </html>
 
 

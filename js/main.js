@@ -3,33 +3,33 @@
 // === 页面加载完成后初始化 ===
 document.addEventListener('DOMContentLoaded', function() {
     // 初始化各个功能模块
-<<<<<<< HEAD
-    initPageLoader();  // 新增：页面加载动画
-    initParticles();   // 新增：粒子效果
-    initCursorGlow();  // 新增：鼠标光效
-    initThemeToggle(); // 新增：深色模式切换
-    initMobileMenu();  // 新增：移动端菜单
-    initScrollAnimations(); // 新增：滚动视差动画
-    initScrollToTop(); // 新增：返回顶部按钮
-=======
->>>>>>> 65923529e365437b8f7170692550de69dd8e29f6
+    initPageLoader();  // 页面加载动画
+    initParticles();   // 粒子效果
+    initCursorGlow();  // 鼠标光效
+    initThemeToggle(); // 深色模式切换
+    initMobileMenu();  // 移动端菜单
+    initScrollAnimations(); // 滚动视差动画
+    initScrollToTop(); // 返回顶部按钮
     initLandingPage();
     initCarousel();
     initNavigation();
     initImageModal();
     initContactFeature();
     initScrollEffects();
+    init3DCardEffects(); // 3D卡片效果
+    initFadeInAnimations(); // 内容淡入动画
+    initCountUpAnimations(); // 数字计数动画
 });
 
 // === 启动页功能 ===
 function initLandingPage() {
     const landingPage = document.getElementById('landing-page');
     const mainContent = document.getElementById('main-content-wrapper');
-    
+
     if (landingPage && mainContent) {
         // 检查用户是否已经看过启动页（本次会话中）
         const hasSeenLanding = sessionStorage.getItem('hasSeenLanding');
-        
+
         if (hasSeenLanding) {
             // 如果已经看过，直接显示主内容，隐藏启动页
             landingPage.style.display = 'none';
@@ -37,18 +37,18 @@ function initLandingPage() {
             document.body.style.overflow = 'auto';
             return; // 退出函数
         }
-        
+
         // 首次访问，显示启动页
         mainContent.style.display = 'none'; // 确保主内容隐藏
         document.body.style.overflow = 'hidden'; // 防止页面滚动
-        
+
         // 点击启动页进入主内容
         landingPage.addEventListener('click', function() {
             // 标记用户已经看过启动页
             sessionStorage.setItem('hasSeenLanding', 'true');
-            
+
             landingPage.classList.add('hidden');
-            
+
             // 等待动画完成后移除启动页并显示主内容
             setTimeout(() => {
                 landingPage.style.display = 'none';
@@ -56,7 +56,7 @@ function initLandingPage() {
                 document.body.style.overflow = 'auto';
             }, 1000);
         });
-        
+
         // 3秒后自动显示提示
         setTimeout(() => {
             const enterPrompt = landingPage.querySelector('.enter-prompt');
@@ -71,18 +71,18 @@ function initLandingPage() {
 function initCarousel() {
     const carouselContainer = document.querySelector('.carousel-container');
     if (!carouselContainer) return;
-    
+
     const slides = document.querySelector('.carousel-slides');
     const slideItems = document.querySelectorAll('.carousel-slide');
     const prevBtn = document.querySelector('.prev-btn');
     const nextBtn = document.querySelector('.next-btn');
     const dotsContainer = document.querySelector('.carousel-dots');
-    
+
     if (!slides || slideItems.length === 0) return;
-    
+
     let currentSlide = 0;
     const totalSlides = slideItems.length;
-    
+
     // 创建导航点
     if (dotsContainer) {
         dotsContainer.innerHTML = '';
@@ -94,53 +94,53 @@ function initCarousel() {
             dotsContainer.appendChild(dot);
         }
     }
-    
+
     // 更新轮播显示
     function updateCarousel() {
         const translateX = -currentSlide * 100;
         slides.style.transform = `translateX(${translateX}%)`;
-        
+
         // 更新导航点
         const dots = document.querySelectorAll('.dot');
         dots.forEach((dot, index) => {
             dot.classList.toggle('active', index === currentSlide);
         });
     }
-    
+
     // 跳转到指定幻灯片
     function goToSlide(slideIndex) {
         currentSlide = slideIndex;
         updateCarousel();
     }
-    
+
     // 下一张
     function nextSlide() {
         currentSlide = (currentSlide + 1) % totalSlides;
         updateCarousel();
     }
-    
+
     // 上一张
     function prevSlide() {
         currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
         updateCarousel();
     }
-    
+
     // 绑定按钮事件
     if (nextBtn) nextBtn.addEventListener('click', nextSlide);
     if (prevBtn) prevBtn.addEventListener('click', prevSlide);
-    
+
     // 自动轮播（每5秒）
     let autoPlayInterval = setInterval(nextSlide, 5000);
-    
+
     // 鼠标悬停时暂停自动轮播
     carouselContainer.addEventListener('mouseenter', () => {
         clearInterval(autoPlayInterval);
     });
-    
+
     carouselContainer.addEventListener('mouseleave', () => {
         autoPlayInterval = setInterval(nextSlide, 5000);
     });
-    
+
     // 键盘导航支持
     document.addEventListener('keydown', function(event) {
         if (event.key === 'ArrowLeft') prevSlide();
@@ -153,14 +153,14 @@ function initNavigation() {
     // 高亮当前页面导航
     const currentPage = window.location.pathname.split('/').pop() || 'index.html';
     const navLinks = document.querySelectorAll('nav ul li a');
-    
+
     navLinks.forEach(link => {
         const href = link.getAttribute('href');
         if (href === currentPage || (currentPage === '' && href === 'index.html')) {
             link.classList.add('active');
         }
     });
-    
+
     // 移动端导航切换（如果需要）
     const header = document.querySelector('header');
     if (window.innerWidth <= 768) {
@@ -170,48 +170,93 @@ function initNavigation() {
 
 // === 图片模态框（灯箱）功能 ===
 function initImageModal() {
+    // 创建单例模态框
+    if (!document.getElementById('imageModal')) {
+        const modalHTML = `
+            <div id="imageModal" class="modal">
+                <span class="close-modal">&times;</span>
+                <img class="modal-content" id="modal-image" alt="">
+                <div id="caption"></div>
+            </div>
+        `;
+        document.body.insertAdjacentHTML('beforeend', modalHTML);
+
+        // 在创建后立即设置事件监听器
+        setupModalListeners();
+    }
+
     // 为所有可点击的图片添加模态框功能
     const clickableImages = document.querySelectorAll('.award-certificate, .carousel-slide img');
-    
+
     clickableImages.forEach(img => {
         img.addEventListener('click', function() {
-            openImageModal(this.src, this.alt || '图片');
+            openImageModal(this.src, this.alt || '');
         });
     });
 }
 
-function openImageModal(imageSrc, caption = '') {
-    // 创建模态框HTML
-    const modalHTML = `
-        <div id="imageModal" class="modal" style="display: block;">
-            <span class="close-modal">&times;</span>
-            <img class="modal-content" src="${imageSrc}" alt="${caption}">
-            <div id="caption">${caption}</div>
-        </div>
-    `;
-    
-    document.body.insertAdjacentHTML('beforeend', modalHTML);
-    
+// 设置模态框事件监听器
+function setupModalListeners() {
     const modal = document.getElementById('imageModal');
     const closeBtn = document.querySelector('.close-modal');
-    
-    // 关闭模态框
+
+    if (!modal || !closeBtn) return;
+
+    // 关闭模态框函数
     function closeModal() {
-        modal.remove();
+        modal.classList.remove('show');
+        modal.style.display = 'none';
         document.body.style.overflow = 'auto';
     }
-    
-    closeBtn.addEventListener('click', closeModal);
-    modal.addEventListener('click', function(event) {
-        if (event.target === modal) closeModal();
+
+    // 点击关闭按钮
+    closeBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        closeModal();
     });
-    
+
+    // 点击模态框外部关闭
+    modal.addEventListener('click', function(event) {
+        if (event.target === modal || event.target.classList.contains('close-modal')) {
+            closeModal();
+        }
+    });
+
     // ESC键关闭
     document.addEventListener('keydown', function(event) {
-        if (event.key === 'Escape') closeModal();
+        if (event.key === 'Escape' && modal.classList.contains('show')) {
+            closeModal();
+        }
     });
-    
-    document.body.style.overflow = 'hidden';
+}
+
+function openImageModal(imageSrc, captionText = '') {
+    const modal = document.getElementById('imageModal');
+    const modalImg = document.getElementById('modal-image');
+    const caption = document.getElementById('caption');
+
+    if (modal && modalImg && caption) {
+        // 先设置图片src
+        modalImg.src = imageSrc;
+        modalImg.alt = captionText || '';
+
+        // 确保图片加载后再显示模态框
+        modalImg.onload = function() {
+            modal.classList.add('show');
+            modal.style.display = 'flex';
+            caption.textContent = captionText || '';
+            document.body.style.overflow = 'hidden';
+        };
+
+        // 如果图片加载失败
+        modalImg.onerror = function() {
+            console.error('图片加载失败:', imageSrc);
+            caption.textContent = '图片加载失败';
+            modal.classList.add('show');
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        };
+    }
 }
 
 // === 联系功能（包含QQ群复制） ===
@@ -223,7 +268,7 @@ function initContactFeature() {
             copyToClipboard('3540750653@qq.com', '邮箱地址已复制到剪贴板！');
         });
     }
-    
+
     // 复制QQ按钮
     const copyQQBtn = document.getElementById('copy-qq-btn');
     if (copyQQBtn) {
@@ -231,8 +276,8 @@ function initContactFeature() {
             copyToClipboard('3540750653', 'QQ号已复制到剪贴板！');
         });
     }
-    
-    // 复制QQ群按钮 - 新增功能
+
+    // 复制QQ群按钮
     const copyQQGroupBtn = document.getElementById('copy-qq-group-btn');
     if (copyQQGroupBtn) {
         copyQQGroupBtn.addEventListener('click', () => {
@@ -255,44 +300,6 @@ function initScrollEffects() {
                 });
             }
         });
-    });
-    
-    // 滚动到顶部按钮
-    let scrollToTopBtn = document.getElementById('scrollToTop');
-    if (!scrollToTopBtn) {
-        scrollToTopBtn = document.createElement('button');
-        scrollToTopBtn.id = 'scrollToTop';
-        scrollToTopBtn.innerHTML = '↑';
-        scrollToTopBtn.style.cssText = `
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: #0d6efd;
-            color: white;
-            border: none;
-            border-radius: 50%;
-            width: 50px;
-            height: 50px;
-            font-size: 20px;
-            cursor: pointer;
-            display: none;
-            z-index: 1000;
-            transition: all 0.3s ease;
-        `;
-        document.body.appendChild(scrollToTopBtn);
-        
-        scrollToTopBtn.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-    }
-    
-    // 显示/隐藏滚动到顶部按钮
-    window.addEventListener('scroll', () => {
-        if (window.pageYOffset > 300) {
-            scrollToTopBtn.style.display = 'block';
-        } else {
-            scrollToTopBtn.style.display = 'none';
-        }
     });
 }
 
@@ -321,14 +328,14 @@ function fallbackCopy(text, successMessage = '已复制到剪贴板！') {
     document.body.appendChild(textArea);
     textArea.focus();
     textArea.select();
-    
+
     try {
         document.execCommand('copy');
         showMessage(successMessage, 'success');
     } catch (err) {
         showMessage(`请手动复制：${text}`, 'info');
     }
-    
+
     document.body.removeChild(textArea);
 }
 
@@ -336,12 +343,12 @@ function fallbackCopy(text, successMessage = '已复制到剪贴板！') {
 function showMessage(message, type = 'info') {
     const messageDiv = document.createElement('div');
     messageDiv.textContent = message;
-    
+
     let bgColor = '#17a2b8'; // info 默认色
     if (type === 'success') bgColor = '#28a745';
     if (type === 'warning') bgColor = '#ffc107';
     if (type === 'error') bgColor = '#dc3545';
-    
+
     messageDiv.style.cssText = `
         position: fixed;
         top: 20px;
@@ -357,7 +364,7 @@ function showMessage(message, type = 'info') {
         max-width: 300px;
         word-wrap: break-word;
     `;
-    
+
     // 添加动画样式（如果还没有）
     if (!document.getElementById('message-animations')) {
         const style = document.createElement('style');
@@ -374,9 +381,9 @@ function showMessage(message, type = 'info') {
         `;
         document.head.appendChild(style);
     }
-    
+
     document.body.appendChild(messageDiv);
-    
+
     // 3秒后自动消失
     setTimeout(() => {
         messageDiv.style.animation = 'slideOut 0.3s ease';
@@ -420,16 +427,26 @@ window.addEventListener('error', function(event) {
 });
 
 // === 页面可见性API ===
+let particleAnimationId = null;
+
 document.addEventListener('visibilitychange', function() {
     if (document.hidden) {
-        // 页面不可见时暂停动画等
+        // 页面不可见时暂停粒子动画
+        if (particleAnimationId) {
+            cancelAnimationFrame(particleAnimationId);
+            particleAnimationId = null;
+        }
     } else {
-        // 页面可见时恢复
+        // 页面可见时恢复粒子动画
+        const container = document.getElementById('particles-container');
+        if (container && container.querySelector('canvas')) {
+            // 重新启动动画
+            initParticles();
+        }
     }
 });
-<<<<<<< HEAD
 
-// === 新增：页面加载动画 ===
+// === 页面加载动画 ===
 function initPageLoader() {
     const loader = document.getElementById('page-loader');
     if (!loader) return;
@@ -445,7 +462,7 @@ function initPageLoader() {
     });
 }
 
-// === 新增：粒子效果 ===
+// === 粒子效果 ===
 function initParticles() {
     const container = document.getElementById('particles-container');
     if (!container) return;
@@ -563,7 +580,7 @@ function initParticles() {
     });
 }
 
-// === 新增：鼠标光效 ===
+// === 鼠标光效 ===
 function initCursorGlow() {
     const glow = document.getElementById('cursor-glow');
     if (!glow || window.innerWidth < 768) return; // 移动端不启用
@@ -597,7 +614,7 @@ function initCursorGlow() {
     });
 }
 
-// === 新增：深色模式切换 ===
+// === 深色模式切换 ===
 function initThemeToggle() {
     const toggleBtn = document.querySelector('.theme-toggle');
     if (!toggleBtn) return;
@@ -626,7 +643,7 @@ function initThemeToggle() {
     });
 }
 
-// === 新增：移动端汉堡菜单 ===
+// === 移动端汉堡菜单 ===
 function initMobileMenu() {
     const menuToggle = document.querySelector('.menu-toggle');
     const nav = document.querySelector('nav');
@@ -677,35 +694,57 @@ function initMobileMenu() {
     }, 250));
 }
 
-// === 新增：滚动视差动画（已禁用，避免内容初始不可见）===
+// === 滚动视差动画 ===
 function initScrollAnimations() {
-    // 暂时禁用滚动视差动画，确保所有内容始终可见
-    // 如果以后需要启用，请取消下面的注释
+    // 只在桌面端启用视差效果
+    if (window.innerWidth <= 768) return;
 
-    /*
-    const sections = document.querySelectorAll('.content-section');
-    if (sections.length === 0) return;
+    // 选择需要视差效果的元素
+    const parallaxElements = document.querySelectorAll('.floating-lights .light, #particles-container');
 
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
+    // 如果没有元素，直接返回
+    if (parallaxElements.length === 0) return;
 
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('fade-in');
-            }
+    function updateParallax() {
+        const scrollY = window.scrollY;
+
+        parallaxElements.forEach((element, index) => {
+            // 不同元素使用不同的视差速度
+            const speed = (index + 1) * 0.15;
+            const yPos = -(scrollY * speed);
+
+            // 应用变换
+            element.style.transform = `translateY(${yPos}px)`;
         });
-    }, observerOptions);
 
-    sections.forEach(section => {
-        observer.observe(section);
+        // 为floating-lights添加额外的视差效果
+        const lights = document.querySelectorAll('.floating-lights .light');
+        lights.forEach((light, index) => {
+            const speed = 0.1 + (index * 0.05);
+            const yPos = -(scrollY * speed);
+            const rotation = scrollY * 0.02 * (index + 1);
+
+            light.style.transform = `translateY(${yPos}px) rotate(${rotation}deg)`;
+        });
+    }
+
+    // 使用requestAnimationFrame优化滚动性能
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+        if (!ticking) {
+            window.requestAnimationFrame(() => {
+                updateParallax();
+                ticking = false;
+            });
+            ticking = true;
+        }
     });
-    */
+
+    // 初始化时执行一次
+    updateParallax();
 }
 
-// === 新增：返回顶部按钮 ===
+// === 返回顶部按钮 ===
 function initScrollToTop() {
     const scrollBtn = document.querySelector('.scroll-to-top');
     if (!scrollBtn) return;
@@ -727,5 +766,161 @@ function initScrollToTop() {
         });
     });
 }
-=======
->>>>>>> 65923529e365437b8f7170692550de69dd8e29f6
+
+// === 3D卡片鼠标跟踪效果 ===
+function init3DCardEffects() {
+    // 选择所有需要3D效果的卡片
+    const cards = document.querySelectorAll('.team-member-card, .content-item, .publication-item, .news-article');
+
+    // 桌面端才启用3D效果
+    if (window.innerWidth <= 768 || !cards.length) return;
+
+    cards.forEach(card => {
+        card.addEventListener('mousemove', handleCardMouseMove);
+        card.addEventListener('mouseleave', handleCardMouseLeave);
+    });
+}
+
+function handleCardMouseMove(e) {
+    const card = e.currentTarget;
+    const rect = card.getBoundingClientRect();
+
+    // 计算鼠标在卡片中的相对位置 (0-1)
+    const x = (e.clientX - rect.left) / rect.width;
+    const y = (e.clientY - rect.top) / rect.height;
+
+    // 计算倾斜角度 (-10deg 到 +10deg)
+    const rotateY = (x - 0.5) * 20;
+    const rotateX = (0.5 - y) * 20;
+
+    // 应用3D变换
+    card.style.transform = `
+        perspective(1000px)
+        rotateX(${rotateX}deg)
+        rotateY(${rotateY}deg)
+        translateZ(10px)
+        scale(1.02)
+    `;
+
+    // 更新渐变光泽位置
+    const gloss = card.querySelector('::before');
+    if (gloss) {
+        card.style.setProperty('--mouse-x', `${x * 100}%`);
+        card.style.setProperty('--mouse-y', `${y * 100}%`);
+    }
+}
+
+function handleCardMouseLeave(e) {
+    const card = e.currentTarget;
+
+    // 重置变换
+    card.style.transform = `
+        perspective(1000px)
+        rotateX(0deg)
+        rotateY(0deg)
+        translateZ(0px)
+        scale(1)
+    `;
+}
+
+// === 内容淡入动画（使用Intersection Observer） ===
+function initFadeInAnimations() {
+    // 选择需要淡入动画的元素
+    const elementsToAnimate = document.querySelectorAll(`
+        .team-member-card,
+        .content-item,
+        .publication-item,
+        .news-article,
+        .contact-item,
+        .carousel-container,
+        .page-header
+    `);
+
+    // 如果没有元素，直接返回
+    if (elementsToAnimate.length === 0) return;
+
+    // 为所有元素添加 fade-in-element 类
+    elementsToAnimate.forEach(element => {
+        element.classList.add('fade-in-element');
+    });
+
+    // 创建Intersection Observer
+    const observerOptions = {
+        root: null, // 使用视口作为根
+        rootMargin: '0px 0px -100px 0px', // 提前触发动画
+        threshold: 0.1 // 当10%的元素可见时触发
+    };
+
+    const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                // 元素进入视口，添加 visible 类
+                entry.target.classList.add('visible');
+
+                // 动画完成后，停止观察这个元素（性能优化）
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    // 开始观察所有元素
+    elementsToAnimate.forEach(element => {
+        observer.observe(element);
+    });
+}
+
+// === 数字计数动画 ===
+function initCountUpAnimations() {
+    // 选择所有带有 data-count 属性的元素
+    const countElements = document.querySelectorAll('[data-count]');
+
+    // 如果没有元素，直接返回
+    if (countElements.length === 0) return;
+
+    // 数字动画函数
+    function animateCount(element, target, duration = 2000) {
+        const start = 0;
+        const increment = target / (duration / 16); // 60fps
+        let current = 0;
+
+        const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+                element.textContent = Math.floor(target);
+                clearInterval(timer);
+            } else {
+                element.textContent = Math.floor(current);
+            }
+        }, 16);
+    }
+
+    // 创建Intersection Observer来触发计数动画
+    const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.5 // 当50%的元素可见时触发
+    };
+
+    const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const element = entry.target;
+                const targetNumber = parseInt(element.getAttribute('data-count'), 10);
+                const duration = parseInt(element.getAttribute('data-duration') || '2000', 10);
+
+                // 开始计数动画
+                animateCount(element, targetNumber, duration);
+
+                // 停止观察这个元素
+                observer.unobserve(element);
+            }
+        });
+    }, observerOptions);
+
+    // 开始观察所有计数元素
+    countElements.forEach(element => {
+        // 初始设置为0
+        element.textContent = '0';
+        observer.observe(element);
+    });
+}

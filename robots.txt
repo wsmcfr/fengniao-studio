@@ -1,0 +1,11 @@
+# 蜂鸟创新工作室 Robots.txt
+User-agent: *
+Allow: /
+
+# 排除备份和测试文件
+Disallow: /img/originals_backup/
+Disallow: *.py
+Disallow: *.md
+
+# Sitemap 位置
+Sitemap: https://your-domain.com/sitemap.xml

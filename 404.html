@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - 页面未找到 | 蜂鸟创新工作室</title>
+    <meta name="description" content="抱歉，您访问的页面不存在。">
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="icon" href="img/favicon.ico" type="image/x-icon">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .error-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 80vh;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .error-code {
+            font-size: 10rem;
+            font-weight: 700;
+            font-family: var(--font-heading);
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0;
+            line-height: 1;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .error-title {
+            font-size: 2rem;
+            color: var(--text-color);
+            margin: 2rem 0 1rem;
+            font-weight: 700;
+        }
+
+        .error-description {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            opacity: 0.8;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+        }
+
+        .error-actions {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .error-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background: var(--primary-blue);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(13, 110, 253, 0.3);
+        }
+
+        .error-btn:hover {
+            background: var(--accent-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(13, 110, 253, 0.4);
+            color: white;
+        }
+
+        .error-btn.secondary {
+            background: transparent;
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+            box-shadow: none;
+        }
+
+        .error-btn.secondary:hover {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .error-links {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .error-links h3 {
+            font-size: 1.3rem;
+            color: var(--text-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .quick-links {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .quick-link {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+
+        .quick-link:hover {
+            background: rgba(13, 110, 253, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .error-illustration {
+            margin-bottom: 2rem;
+            font-size: 5rem;
+            opacity: 0.3;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        @media (max-width: 768px) {
+            .error-code {
+                font-size: 6rem;
+            }
+
+            .error-title {
+                font-size: 1.5rem;
+            }
+
+            .error-description {
+                font-size: 1rem;
+            }
+
+            .error-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .error-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .quick-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="page-loader">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <div class="loader-text">蜂鸟创新工作室</div>
+            <div class="loader-subtext">加载中...</div>
+        </div>
+    </div>
+
+
+    <div class="floating-lights">
+        <div class="light"></div>
+        <div class="light"></div>
+        <div class="light"></div>
+        <div class="light"></div>
+    </div>
+
+
+    <div id="particles-container"></div>
+
+
+    <div id="cursor-glow"></div>
+
+    <div id="main-content-wrapper">
+        <header>
+            <a href="index.html" class="logo">蜂鸟创新工作室</a>
+
+            <div class="nav-tools">
+                <button class="menu-toggle" aria-label="切换菜单">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <nav>
+                    <ul>
+                        <li><a href="index.html">关于我们</a></li>
+                        <li><a href="highlights.html">实验室风采</a></li>
+                        <li><a href="news.html">最新消息</a></li>
+                        <li><a href="research.html">研究方向</a></li>
+                        <li><a href="team.html">团队成员</a></li>
+                        <li><a href="guestbook.html">留言反馈</a></li>
+                        <li><a href="contact.html">联系我们</a></li>
+                    </ul>
+                </nav>
+
+                <button class="theme-toggle" aria-label="切换主题">
+                    <i class="fas fa-sun icon sun-icon"></i>
+                    <i class="fas fa-moon icon moon-icon"></i>
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <section class="content-section">
+                <div class="error-container">
+                    <div class="error-illustration">
+                        <i class="fas fa-unlink"></i>
+                    </div>
+
+                    <h1 class="error-code">404</h1>
+
+                    <h2 class="error-title">页面走丢了...</h2>
+
+                    <p class="error-description">
+                        抱歉，您访问的页面不存在或已被移除。<br>
+                        可能是输入的网址有误，或者页面已经迁移到新位置。
+                    </p>
+
+                    <div class="error-actions">
+                        <a href="index.html" class="error-btn">
+                            <i class="fas fa-home"></i>
+                            返回首页
+                        </a>
+                        <a href="javascript:history.back()" class="error-btn secondary">
+                            <i class="fas fa-arrow-left"></i>
+                            返回上一页
+                        </a>
+                    </div>
+
+                    <div class="error-links">
+                        <h3>您可能在寻找：</h3>
+                        <div class="quick-links">
+                            <a href="news.html" class="quick-link">
+                                <i class="fas fa-trophy"></i> 最新消息
+                            </a>
+                            <a href="highlights.html" class="quick-link">
+                                <i class="fas fa-images"></i> 实验室风采
+                            </a>
+                            <a href="research.html" class="quick-link">
+                                <i class="fas fa-flask"></i> 研究方向
+                            </a>
+                            <a href="team.html" class="quick-link">
+                                <i class="fas fa-users"></i> 团队成员
+                            </a>
+                            <a href="contact.html" class="quick-link">
+                                <i class="fas fa-envelope"></i> 联系我们
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <p>&copy; 2025 蜂鸟创新工作室. 版权所有.</p>
+            </div>
+        </footer>
+    </div>
+
+
+    <button class="scroll-to-top" aria-label="返回顶部"><i class="fas fa-arrow-up"></i></button>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

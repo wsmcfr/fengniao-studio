@@ -4,24 +4,113 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>最新消息 - 蜂鸟创新工作室</title>
-    <link rel="icon" href="img/favicon.ico" type="image/x-icon"> <!-- .ico 格式（兼容性最好） -->
+    <meta name="description" content="关注蜂鸟创新工作室的最新动态、竞赛成果和团队荣誉，见证我们的成长历程。">
+    <meta name="keywords" content="最新消息, 竞赛成果, 团队荣誉, 物联网大赛, 电子设计大赛">
+    <meta name="author" content="蜂鸟创新工作室">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="最新消息 - 蜂鸟创新工作室">
+    <meta property="og:description" content="关注蜂鸟创新工作室的最新动态、竞赛成果和团队荣誉，见证我们的成长历程。">
+    <meta property="og:site_name" content="蜂鸟创新工作室">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="最新消息 - 蜂鸟创新工作室">
+    <meta name="twitter:description" content="关注蜂鸟创新工作室的最新动态、竞赛成果和团队荣誉，见证我们的成长历程。">
+    
+    <link rel="icon" href="img/favicon.ico" type="image/x-icon">
+     <!-- .ico 格式（兼容性最好） -->
+
+    <!-- Schema.org 结构化数据 -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "最新消息 - 蜂鸟创新工作室",
+        "description": "关注蜂鸟创新工作室的最新动态、竞赛成果和团队荣誉，见证我们的成长历程。",
+        "url": "https://your-domain.com/news.html",
+        "breadcrumb": {
+            "@type": "BreadcrumbList",
+            "itemListElement": [{
+                "@type": "ListItem",
+                "position": 1,
+                "name": "首页",
+                "item": "https://your-domain.com/index.html"
+            },{
+                "@type": "ListItem",
+                "position": 2,
+                "name": "最新消息",
+                "item": "https://your-domain.com/news.html"
+            }]
+        },
+        "mainEntity": {
+            "@type": "ItemList",
+            "name": "竞赛获奖列表",
+            "description": "蜂鸟创新工作室成员在各类竞赛中获得的荣誉",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "item": {
+                        "@type": "Achievement",
+                        "name": "全国大学生物联网设计竞赛国家一等奖",
+                        "description": "牢猫小队团队在全国大学生物联网设计竞赛中荣获国家一等奖",
+                        "award": "国家一等奖"
+                    }
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "item": {
+                        "@type": "Achievement",
+                        "name": "嵌入式芯片与系统设计竞赛国家二等奖",
+                        "description": "嵌途一片光明团队在嵌入式芯片与系统设计竞赛中荣获国家二等奖",
+                        "award": "国家二等奖"
+                    }
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "item": {
+                        "@type": "Achievement",
+                        "name": "全国大学生电子设计竞赛国家二等奖",
+                        "description": "朱晨旭-曹峰瑞团队在全国大学生电子设计竞赛中荣获国家二等奖",
+                        "award": "国家二等奖"
+                    }
+                }
+            ]
+        }
+    }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<<<<<<< HEAD
-    <!-- 新增：页面加载动画 -->
+    
     <div id="page-loader">
         <div class="loader-content">
             <div class="loader-spinner"></div>
             <div class="loader-text">蜂鸟创新工作室</div>
             <div class="loader-subtext">加载中...</div>
         </div>
+        <div class="skeleton-preview">
+            <div class="skeleton-header"></div>
+            <div class="skeleton-content">
+                <div class="skeleton-line"></div>
+                <div class="skeleton-line"></div>
+                <div class="skeleton-line"></div>
+                <div class="skeleton-line"></div>
+            </div>
+        </div>
     </div>
 
-    <!-- 新增：浮动光点装饰 -->
+    
     <div class="floating-lights">
         <div class="light"></div>
         <div class="light"></div>
@@ -29,49 +118,25 @@
         <div class="light"></div>
     </div>
 
-    <!-- 新增：粒子背景容器 -->
+    
     <div id="particles-container"></div>
 
-    <!-- 新增：鼠标光效 -->
+    
     <div id="cursor-glow"></div>
 
-    <!-- 新增：移动端菜单遮罩 -->
+
     <div class="mobile-menu-overlay"></div>
-=======
->>>>>>> 65923529e365437b8f7170692550de69dd8e29f6
 
-    <div id="main-content-wrapper">
-        <header>
-            <a href="index.html" class="logo">蜂鸟创新工作室</a>
-<<<<<<< HEAD
+    <header>
+        <a href="index.html" class="logo">蜂鸟创新工作室</a>
 
-            <!-- 新增：导航工具栏 -->
-            <div class="nav-tools">
-                <!-- 新增：汉堡菜单按钮 -->
-                <button class="menu-toggle" aria-label="切换菜单">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
+        <div class="nav-tools">
+            <button class="menu-toggle" aria-label="切换菜单">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
 
-                <nav>
-                    <ul>
-                        <li><a href="index.html">关于我们</a></li>
-                        <li><a href="highlights.html">实验室风采</a></li>
-                        <li><a href="news.html">最新消息</a></li>
-                        <li><a href="research.html">研究方向</a></li>
-                        <li><a href="team.html">团队成员</a></li>
-                        <li><a href="contact.html">联系我们</a></li>
-                    </ul>
-                </nav>
-
-                <!-- 新增：深色模式切换按钮 -->
-                <button class="theme-toggle" aria-label="切换主题">
-                    <span class="icon sun-icon">☀️</span>
-                    <span class="icon moon-icon">🌙</span>
-                </button>
-            </div>
-=======
             <nav>
                 <ul>
                     <li><a href="index.html">关于我们</a></li>
@@ -79,13 +144,19 @@
                     <li><a href="news.html">最新消息</a></li>
                     <li><a href="research.html">研究方向</a></li>
                     <li><a href="team.html">团队成员</a></li>
+                    <li><a href="guestbook.html">留言反馈</a></li>
                     <li><a href="contact.html">联系我们</a></li>
                 </ul>
             </nav>
->>>>>>> 65923529e365437b8f7170692550de69dd8e29f6
-        </header>
 
-        <main>
+            <button class="theme-toggle" aria-label="切换主题">
+                <i class="fas fa-sun icon sun-icon"></i>
+                <i class="fas fa-moon icon moon-icon"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
             <section id="news-full-page" class="content-section">
                 <div class="page-header">
                     <h2>最新动态</h2>
@@ -97,14 +168,20 @@
                         <h3>祝贺牢猫小队团队在全国大学生物联网设计竞赛中荣获国家一等奖</h3>
                         
                         <div class="news-images">
-                            <img src="img/cfr_zcx_dyx_wlw.png" alt="全国大学生物联网设计竞赛国家一等奖证书" class="award-certificate">
+                            <picture>
+                                <source srcset="img/cfr_zcx_dyx_wlw.webp" type="image/webp">
+                                <img src="img/cfr_zcx_dyx_wlw.png" alt="全国大学生物联网设计竞赛国家一等奖证书" class="award-certificate" loading="lazy">
+                            </picture>
                             </div>
                         </article>
                     <article class="news-article">
                         <h3>河南省大学生创新创业训练计划项目</h3>
                         
                         <div class="news-images">
-                            <img src="img/dyx_lfd_zcx_xzl.jpg" alt="河南省大学生创新创业训练计划项目省级结项" class="award-certificate">
+                            <picture>
+                                <source srcset="img/dyx_lfd_zcx_xzl.webp" type="image/webp">
+                                <img src="img/dyx_lfd_zcx_xzl.jpg" alt="河南省大学生创新创业训练计划项目省级结项" class="award-certificate" loading="lazy">
+                            </picture>
                             </div>
                         </article>
 
@@ -112,14 +189,20 @@
                         <h3>睿抗机器人开发者大赛</h3>
                         
                         <div class="news-images">
-                            <img src="img/ys_dys_lfd.jpg" alt="睿抗机器人开发者大赛河南赛区“魔力元宝竞赛项目一等奖" class="award-certificate">
+                            <picture>
+                                <source srcset="img/ys_dys_lfd.webp" type="image/webp">
+                                <img src="img/ys_dys_lfd.jpg" alt="睿抗机器人开发者大赛河南赛区"魔力元宝竞赛项目一等奖" class="award-certificate" loading="lazy">
+                            </picture>
                             </div>
                         </article>
                     <article class="news-article">
                         <h3>祝贺嵌途一片光明团队在嵌入式芯片与系统设计竞赛中荣获国家二等奖</h3>
                         
                         <div class="news-images">
-                            <img src="img/cfr_zcx_dyx_qs.jpg" alt="嵌入式芯片与系统设计竞赛国家二等奖证书" class="award-certificate">
+                            <picture>
+                                <source srcset="img/cfr_zcx_dyx_qs.webp" type="image/webp">
+                                <img src="img/cfr_zcx_dyx_qs.jpg" alt="嵌入式芯片与系统设计竞赛国家二等奖证书" class="award-certificate" loading="lazy">
+                            </picture>
                             </div>
                         </article>
                         </article>
@@ -127,21 +210,30 @@
                         <h3>祝贺朱晨旭-曹峰瑞团队在全国大学生电子设计竞赛中荣获国家二等奖</h3>
                         
                         <div class="news-images">
-                            <img src="img/cfr_zcx_ds.jpg" alt="全国大学生电子设计竞赛国家二等奖证书" class="award-certificate">
+                            <picture>
+                                <source srcset="img/cfr_zcx_ds.webp" type="image/webp">
+                                <img src="img/cfr_zcx_ds.jpg" alt="全国大学生电子设计竞赛国家二等奖证书" class="award-certificate" loading="lazy">
+                            </picture>
                             </div>
                         </article>  
                     <article class="news-article">
                         <h3>祝贺鳖佬仔团队在“西门子杯”中国智能制造挑战赛中荣获省级一等奖</h3>
                         
                         <div class="news-images">
-                            <img src="img/cfr_xmzb.jpg" alt="“西门子杯”中国智能制造挑战赛荣获省级一等奖证书" class="award-certificate">
+                            <picture>
+                                <source srcset="img/cfr_xmzb.webp" type="image/webp">
+                                <img src="img/cfr_xmzb.jpg" alt=""西门子杯"中国智能制造挑战赛荣获省级一等奖证书" class="award-certificate" loading="lazy">
+                            </picture>
                             </div>
                         </article>     
                     <article class="news-article">
                         <h3>祝贺曹峰瑞在蓝桥杯竞赛单片机设计与开发大学组中荣获国家三等奖</h3>
                         
                         <div class="news-images">
-                            <img src="img/cfr_lqb.jpg" alt="蓝桥杯竞赛单片机设计与开发大学组国家三等奖证书" class="award-certificate">
+                            <picture>
+                                <source srcset="img/cfr_lqb.webp" type="image/webp">
+                                <img src="img/cfr_lqb.jpg" alt="蓝桥杯竞赛单片机设计与开发大学组国家三等奖证书" class="award-certificate" loading="lazy">
+                            </picture>
                             </div>
                         </article>    
 
@@ -150,21 +242,30 @@
                         <h3>祝贺初音未来公主殿下说的都对在嵌入式芯片与系统设计竞赛中荣获省级二等奖</h3>
                         
                         <div class="news-images">
-                            <img src="img/zwz_dzs_hyf_qs.jpg" alt="嵌入式芯片与系统设计竞赛省级二等奖证书" class="award-certificate">
+                            <picture>
+                                <source srcset="img/zwz_dzs_hyf_qs.webp" type="image/webp">
+                                <img src="img/zwz_dzs_hyf_qs.jpg" alt="嵌入式芯片与系统设计竞赛省级二等奖证书" class="award-certificate" loading="lazy">
+                            </picture>
                             </div>
                         </article>  
                     <article class="news-article">
                         <h3>祝贺周文哲在蓝桥杯竞赛单片机设计与开发大学组中荣获省级一等奖</h3>
                         
                         <div class="news-images">
-                            <img src="img/zwz_lqb.jpg" alt="蓝桥杯竞赛单片机设计与开发大学组省级一等奖证书" class="award-certificate">
+                            <picture>
+                                <source srcset="img/zwz_lqb.webp" type="image/webp">
+                                <img src="img/zwz_lqb.jpg" alt="蓝桥杯竞赛单片机设计与开发大学组省级一等奖证书" class="award-certificate" loading="lazy">
+                            </picture>
                             </div>
                         </article>      
                     <article class="news-article">
                         <h3>祝贺周文哲-邓泽森-何一飞团队在全国大学生电子设计竞赛中荣获省级三等奖</h3>
                         
                         <div class="news-images">
-                            <img src="img/zwz_dzs_hyf_ds.jpg" alt="全国大学生电子设计竞赛省级三等奖证书" class="award-certificate">
+                            <picture>
+                                <source srcset="img/zwz_dzs_hyf_ds.webp" type="image/webp">
+                                <img src="img/zwz_dzs_hyf_ds.jpg" alt="全国大学生电子设计竞赛省级三等奖证书" class="award-certificate" loading="lazy">
+                            </picture>
                             </div>
                         </article>
 
@@ -175,21 +276,30 @@
                         <h3>祝贺王鹏仟在蓝桥杯竞赛单片机设计与开发大学组中荣获省级一等奖</h3>
                         
                         <div class="news-images">
-                            <img src="img/wpq_lqb.jpg" alt="蓝桥杯竞赛单片机设计与开发大学组省级一等奖证书" class="award-certificate">
+                            <picture>
+                                <source srcset="img/wpq_lqb.webp" type="image/webp">
+                                <img src="img/wpq_lqb.jpg" alt="蓝桥杯竞赛单片机设计与开发大学组省级一等奖证书" class="award-certificate" loading="lazy">
+                            </picture>
                             </div>
                         </article>     
                     <article class="news-article">
                         <h3>祝贺王鹏仟-段嘉阳-杨颜团队在全国大学生电子设计竞赛中荣获省级二等奖</h3>
                         
                         <div class="news-images">
-                            <img src="img/wpq_djy_yy_ds.png" alt="全国大学生电子设计竞赛省级二等奖证书" class="award-certificate">
+                            <picture>
+                                <source srcset="img/wpq_djy_yy_ds.webp" type="image/webp">
+                                <img src="img/wpq_djy_yy_ds.png" alt="全国大学生电子设计竞赛省级二等奖证书" class="award-certificate" loading="lazy">
+                            </picture>
                             </div>
                         </article>  
                     <article class="news-article">
                         <h3>祝贺梓熠团队在嵌入式芯片与系统设计竞赛中荣获省级三等奖</h3>
                         
                         <div class="news-images">
-                            <img src="img/wpq_djy_yy_ds.png" alt="嵌入式芯片与系统设计竞赛荣获省级三等奖证书" class="award-certificate">
+                            <picture>
+                                <source srcset="img/wpq_djy_yy_ds.webp" type="image/webp">
+                                <img src="img/wpq_djy_yy_ds.png" alt="嵌入式芯片与系统设计竞赛荣获省级三等奖证书" class="award-certificate" loading="lazy">
+                            </picture>
                             </div>
                         </article>                                  
                         
@@ -197,7 +307,10 @@
                         <h3>祝贺何一飞在蓝桥杯竞赛c/c++程序设计大学B组中荣获省级一等奖</h3>
                         
                         <div class="news-images">
-                            <img src="img/hyf_lqb.png" alt="蓝桥杯竞赛c/c++程序设计大学B组省级一等奖证书" class="award-certificate">
+                            <picture>
+                                <source srcset="img/hyf_lqb.webp" type="image/webp">
+                                <img src="img/hyf_lqb.png" alt="蓝桥杯竞赛c/c++程序设计大学B组省级一等奖证书" class="award-certificate" loading="lazy">
+                            </picture>
                             </div>
                         </article>      
                         
@@ -208,23 +321,14 @@
 
         <footer>
             <div class="footer-content">
-                <p>&copy; 2025 蜂鸟创新工作室. 版所有.</p>
+                <p>&copy; 2025 蜂鸟创新工作室. 版权所有.</p>
             </div>
         </footer>
     </div>
 
-    <div id="image-modal" class="modal">
-        <span class="close-modal">&times;</span>
-        <img class="modal-content" id="modal-image">
-        <div id="caption"></div>
-    </div>
 
-<<<<<<< HEAD
-    <!-- 新增：返回顶部按钮 -->
-    <button class="scroll-to-top" aria-label="返回顶部">↑</button>
+    <button class="scroll-to-top" aria-label="返回顶部"><i class="fas fa-arrow-up"></i></button>
 
-=======
->>>>>>> 65923529e365437b8f7170692550de69dd8e29f6
     <script src="js/main.js"></script>
 </body>
 </html>

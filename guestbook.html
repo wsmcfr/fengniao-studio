@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>留言反馈 - 蜂鸟创新工作室</title>
+    <meta name="description" content="欢迎给蜂鸟创新工作室留言，分享您的想法、建议或问题。">
+    <meta name="keywords" content="留言板, 反馈, 联系我们, 蜂鸟创新工作室">
+    <meta name="author" content="蜂鸟创新工作室">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="留言反馈 - 蜂鸟创新工作室">
+    <meta property="og:description" content="欢迎给蜂鸟创新工作室留言，分享您的想法、建议或问题。">
+    <meta property="og:site_name" content="蜂鸟创新工作室">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="留言反馈 - 蜂鸟创新工作室">
+    <meta name="twitter:description" content="欢迎给蜂鸟创新工作室留言，分享您的想法、建议或问题。">
+
+    <link rel="icon" href="img/favicon.ico" type="image/x-icon">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .guestbook-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .guestbook-intro {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .guestbook-intro h3 {
+            font-size: 1.5rem;
+            color: var(--text-color);
+            margin-bottom: 1rem;
+        }
+
+        .guestbook-intro p {
+            font-size: 1.1rem;
+            color: var(--text-color);
+            opacity: 0.8;
+            line-height: 1.8;
+        }
+
+        .message-form {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        body.dark-mode .message-form {
+            background: rgba(42, 42, 42, 0.95);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group label .required {
+            color: #dc3545;
+            margin-left: 0.25rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-body);
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .char-count {
+            text-align: right;
+            font-size: 0.9rem;
+            color: var(--text-color);
+            opacity: 0.6;
+            margin-top: 0.5rem;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.2rem 2rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-blue));
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(13, 110, 253, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(13, 110, 253, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .guidelines {
+            background: rgba(13, 110, 253, 0.05);
+            border-left: 4px solid var(--primary-blue);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+        }
+
+        .guidelines h4 {
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .guidelines ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .guidelines li {
+            padding: 0.5rem 0;
+            color: var(--text-color);
+            display: flex;
+            align-items: start;
+            gap: 0.5rem;
+        }
+
+        .guidelines li i {
+            color: var(--primary-blue);
+            margin-top: 0.2rem;
+        }
+
+        /* 成功提示样式 */
+        .success-message {
+            display: none;
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 2rem;
+            animation: slideInDown 0.5s ease;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .success-message i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .success-message h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .success-message p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 错误提示 */
+        .error-message {
+            display: none;
+            background: #dc3545;
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            animation: shake 0.5s ease;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        @media (max-width: 768px) {
+            .message-form {
+                padding: 2rem 1.5rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .guestbook-intro h3 {
+                font-size: 1.3rem;
+            }
+
+            .guestbook-intro p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="page-loader">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <div class="loader-text">蜂鸟创新工作室</div>
+            <div class="loader-subtext">加载中...</div>
+        </div>
+    </div>
+
+    <div class="floating-lights">
+        <div class="light"></div>
+        <div class="light"></div>
+        <div class="light"></div>
+        <div class="light"></div>
+    </div>
+
+    <div id="particles-container"></div>
+
+    <div id="cursor-glow"></div>
+
+    <div class="mobile-menu-overlay"></div>
+
+    <div id="main-content-wrapper">
+        <header>
+            <a href="index.html" class="logo">蜂鸟创新工作室</a>
+
+            <div class="nav-tools">
+                <button class="menu-toggle" aria-label="切换菜单">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <nav>
+                    <ul>
+                        <li><a href="index.html">关于我们</a></li>
+                        <li><a href="highlights.html">实验室风采</a></li>
+                        <li><a href="news.html">最新消息</a></li>
+                        <li><a href="research.html">研究方向</a></li>
+                        <li><a href="team.html">团队成员</a></li>
+                        <li><a href="guestbook.html">留言反馈</a></li>
+                        <li><a href="contact.html">联系我们</a></li>
+                    </ul>
+                </nav>
+
+                <button class="theme-toggle" aria-label="切换主题">
+                    <i class="fas fa-sun icon sun-icon"></i>
+                    <i class="fas fa-moon icon moon-icon"></i>
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <section class="content-section">
+                <div class="page-header">
+                    <h2>留言反馈</h2>
+                    <p>您的每一条留言都是我们前进的动力</p>
+                </div>
+
+                <div class="guestbook-container">
+                    <div class="guestbook-intro">
+                        <h3><i class="fas fa-comments"></i> 欢迎留言</h3>
+                        <p>
+                            无论是咨询问题、提出建议，还是分享想法，我们都非常期待听到您的声音。<br>
+                            我们会认真阅读每一条留言，并尽快给予回复。
+                        </p>
+                    </div>
+
+                    <!-- 成功提示 -->
+                    <div class="success-message" id="successMessage">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>提交成功！</h3>
+                        <p>感谢您的留言，我们会尽快通过邮件与您联系。</p>
+                    </div>
+
+                    <!-- 错误提示 -->
+                    <div class="error-message" id="errorMessage">
+                        <i class="fas fa-exclamation-triangle"></i> 提交失败，请检查表单并重试
+                    </div>
+
+                    <!-- 留言表单 -->
+                    <form class="message-form" id="messageForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">
+                                    姓名 <span class="required">*</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    id="name"
+                                    name="name"
+                                    required
+                                    placeholder="请输入您的姓名"
+                                    maxlength="50">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contact">
+                                    联系方式 <span class="required">*</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    id="contact"
+                                    name="contact"
+                                    required
+                                    placeholder="邮箱或QQ号"
+                                    maxlength="50">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="category">
+                                留言类型 <span class="required">*</span>
+                            </label>
+                            <select id="category" name="category" required>
+                                <option value="">请选择留言类型</option>
+                                <option value="咨询">咨询问题</option>
+                                <option value="建议">提出建议</option>
+                                <option value="申请">申请加入</option>
+                                <option value="合作">合作交流</option>
+                                <option value="其他">其他</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">
+                                主题 <span class="required">*</span>
+                            </label>
+                            <input
+                                type="text"
+                                id="subject"
+                                name="subject"
+                                required
+                                placeholder="简要描述您的留言主题"
+                                maxlength="100">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">
+                                留言内容 <span class="required">*</span>
+                            </label>
+                            <textarea
+                                id="message"
+                                name="message"
+                                required
+                                placeholder="请详细描述您的问题、建议或想法..."
+                                maxlength="1000"></textarea>
+                            <div class="char-count">
+                                <span id="charCount">0</span> / 1000
+                            </div>
+                        </div>
+
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-paper-plane"></i>
+                            提交留言
+                        </button>
+                    </form>
+
+                    <!-- 留言须知 -->
+                    <div class="guidelines">
+                        <h4><i class="fas fa-info-circle"></i> 留言须知</h4>
+                        <ul>
+                            <li>
+                                <i class="fas fa-check"></i>
+                                <span>请填写真实有效的联系方式，以便我们及时回复</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check"></i>
+                                <span>留言内容请文明友善，我们会认真对待每一条留言</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check"></i>
+                                <span>一般会在1-3个工作日内回复，请耐心等待</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-check"></i>
+                                <span>如有紧急事项，请通过QQ或邮箱直接联系我们</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <p>&copy; 2025 蜂鸟创新工作室. 版权所有.</p>
+            </div>
+        </footer>
+    </div>
+
+    <button class="scroll-to-top" aria-label="返回顶部"><i class="fas fa-arrow-up"></i></button>
+
+    <script src="js/main.js"></script>
+    <!-- EmailJS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
+        // 留言表单处理
+        document.addEventListener('DOMContentLoaded', function() {
+            // 初始化 EmailJS
+            emailjs.init('59ahb9kVjXYXwfckd');
+            const form = document.getElementById('messageForm');
+            const messageTextarea = document.getElementById('message');
+            const charCount = document.getElementById('charCount');
+            const successMessage = document.getElementById('successMessage');
+            const errorMessage = document.getElementById('errorMessage');
+
+            // 字符计数
+            messageTextarea.addEventListener('input', function() {
+                charCount.textContent = this.value.length;
+            });
+
+            // 表单提交
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                // 获取表单数据
+                const formData = {
+                    name: document.getElementById('name').value,
+                    contact: document.getElementById('contact').value,
+                    category: document.getElementById('category').value,
+                    subject: document.getElementById('subject').value,
+                    message: document.getElementById('message').value,
+                    timestamp: new Date().toLocaleString('zh-CN')
+                };
+
+                // 验证表单
+                if (!formData.name || !formData.contact || !formData.category ||
+                    !formData.subject || !formData.message) {
+                    showError('请填写所有必填项');
+                    return;
+                }
+
+                // 验证联系方式格式
+                if (!validateContact(formData.contact)) {
+                    showError('请输入有效的邮箱或QQ号');
+                    return;
+                }
+
+                // 禁用提交按钮
+                const submitBtn = form.querySelector('.submit-btn');
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 提交中...';
+
+                // 模拟提交（实际使用时替换为真实的后端API）
+                simulateSubmit(formData)
+                    .then(() => {
+                        showSuccess();
+                        form.reset();
+                        charCount.textContent = '0';
+                    })
+                    .catch(() => {
+                        showError('提交失败，请稍后重试');
+                    })
+                    .finally(() => {
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> 提交留言';
+                    });
+            });
+
+            // 验证联系方式
+            function validateContact(contact) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                const qqRegex = /^\d{5,11}$/;
+                return emailRegex.test(contact) || qqRegex.test(contact);
+            }
+
+            // 显示成功消息
+            function showSuccess() {
+                successMessage.classList.add('show');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+                setTimeout(() => {
+                    successMessage.classList.remove('show');
+                }, 5000);
+            }
+
+            // 显示错误消息
+            function showError(message) {
+                errorMessage.textContent = message;
+                errorMessage.classList.add('show');
+
+                setTimeout(() => {
+                    errorMessage.classList.remove('show');
+                }, 3000);
+            }
+
+            // 使用 EmailJS 发送邮件
+            function simulateSubmit(data) {
+                return new Promise((resolve, reject) => {
+                    // 打印到控制台（调试用）
+                    console.log('发送留言数据：', data);
+
+                    // 使用 EmailJS 发送邮件
+                    emailjs.send('fengniaomail', 'template_852v90z', {
+                        name: data.name,
+                        contact: data.contact,
+                        category: data.category,
+                        subject: data.subject,
+                        message: data.message,
+                        timestamp: data.timestamp
+                    })
+                    .then(function(response) {
+                        console.log('邮件发送成功！', response.status, response.text);
+
+                        // 同时保存到localStorage作为备份
+                        const messages = JSON.parse(localStorage.getItem('guestbookMessages') || '[]');
+                        messages.push(data);
+                        localStorage.setItem('guestbookMessages', JSON.stringify(messages));
+
+                        resolve();
+                    }, function(error) {
+                        console.error('邮件发送失败：', error);
+                        reject(error);
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
